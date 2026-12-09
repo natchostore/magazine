@@ -17,7 +17,7 @@
 
   /* ---------- helpers ---------- */
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
-  function sar(v) { if (v == null || isNaN(v)) return ''; var r = Math.round(v * 100) / 100; return r % 1 ? r.toFixed(2).replace(/0$/, '') : String(r); }
+  function sar(v) { if (v == null || isNaN(v)) return ''; return (Math.round(v * 100) / 100).toLocaleString('en-US', { maximumFractionDigits: 2 }); }
   function img(src, w) { return src && /^https:\/\/media\.zid\.store\//.test(src) ? 'https://img.zid.store/img/fit=scale-down,width=' + w + ',height=' + w + '/' + src : (src || ''); }
   function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
   function $(s, r) { return (r || document).querySelector(s); }
@@ -43,6 +43,12 @@
 
   /* ---------- tracking: dataLayer only (IDs not wired until the owner confirms them) ---------- */
   window.dataLayer = window.dataLayer || [];
+  if (CFG.ga4Id && !ON_STORE && typeof window.gtag !== 'function') {   // standalone only: on natchostore.com the store's own GTM already runs
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag('js', new Date());
+    window.gtag('config', CFG.ga4Id, { linker: { domains: ['natchostore.com'] }, content_group: 'magazine' });
+    var gs = document.createElement('script'); gs.async = true; gs.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(CFG.ga4Id); document.head.appendChild(gs);
+  }
   var dbgBox = null;
   function track(ev, p) {
     try {
@@ -279,8 +285,15 @@
 
   /* ================= shell ================= */
   function shell() {
-    app.innerHTML = '<main id="ntm-stage" class="ntm-stage ntm-flowstage" tabindex="-1" aria-label="مجلة ناتشو — ' + esc(ED.name) + '"></main><div class="ntm-sr" role="status" aria-live="polite" id="ntm-live"></div>';
+    var n = OFFERS.filter(function (o) { return isLive(o) || CFG.pending !== 'hide'; }).length;
+    app.innerHTML = '<main id="ntm-stage" class="ntm-stage ntm-flowstage" tabindex="-1" aria-label="مجلة ناتشو — ' + esc(ED.name) + '"></main>' +
+      '<nav class="ntm-dock" aria-label="أدوات المجلة">' +
+        '<button type="button" class="ntm-dock-b ntm-dock-all" data-a="all" aria-haspopup="dialog">' + I.grid + '<span>كل العروض</span><span class="ntm-count"><bdi>' + n + '</bdi></span></button>' +
+        '<button type="button" class="ntm-dock-b ntm-dock-i" data-a="share" aria-label="مشاركة المجلة">' + I.share + '</button>' +
+      '</nav><div class="ntm-sr" role="status" aria-live="polite" id="ntm-live"></div>';
     app.removeAttribute('aria-busy');
+    $('.ntm-dock [data-a="all"]', app).onclick = function () { openDrawer(this); };
+    $('.ntm-dock [data-a="share"]', app).onclick = function () { share(null); };
   }
   function shellOld() {
     app.innerHTML =
@@ -312,6 +325,8 @@
   function stageHeight() {
     var top = $('.ntm-top', app), foot = $('.ntm-foot', app), vh = window.visualViewport ? window.visualViewport.height : window.innerHeight;
     var h = vh - (top ? top.offsetHeight : 0) - (foot && getComputedStyle(foot).display !== 'none' ? foot.offsetHeight : 0);
+    var dock = $('.ntm-dock', app), dh = dock ? dock.offsetHeight + 20 : 0; h -= dh;   // v29: the page never sits under the dock
+    document.documentElement.style.setProperty('--ntm-dock-h', dh + 'px');
     document.documentElement.style.setProperty('--ntm-stage-h', Math.max(380, Math.round(h)) + 'px');
     return Math.max(380, Math.round(h));
   }
@@ -641,6 +656,7 @@
       }
       var c = e.target.closest('a[data-offer]');
       if (c) { var o = BYID[c.getAttribute('data-offer')];
+        if (o && isLive(o)) { e.preventDefault(); track('magazine_product_preview', { offer_id: o.id, item_id: gaItem(o).item_id }); openSheet(o, c); return; }
         if (o) { track('magazine_product_click', { offer_id: o.id, link_url: o.url, item_id: gaItem(o).item_id }); track('select_item', { ecommerce: { item_list_id: ED.id, item_list_name: ED.name, items: [gaItem(o)] } }); }
         if (FRAMED) { e.preventDefault(); leave(c.href); } return; }
       var s = e.target.closest('[data-sec]'); if (s && (s.classList.contains('ntm-toc-i') || s.classList.contains('ntm-cvl') || s.classList.contains('ntm-bks'))) { goSection(s.getAttribute('data-sec'), 'toc'); return; }
@@ -770,7 +786,7 @@
       $('.ntm-filters', drawer).onclick = function (e) { var b = e.target.closest('[data-f]'); if (!b) return; f = b.getAttribute('data-f'); $$('[data-f]', drawer).forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); paint(); track('magazine_list_filter', { filter: f }); };
       $('[data-a="dclose"]', drawer).onclick = closeDrawer;
       drawer.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !sheetEl) closeDrawer(); trapKeys(drawer, e); });
-      $('.ntm-dr-b', drawer).addEventListener('click', function (e) { var c = e.target.closest('[data-offer]'); if (c) openSheet(BYID[c.getAttribute('data-offer')], c); });
+      $('.ntm-dr-b', drawer).addEventListener('click', function (e) { var c = e.target.closest('[data-offer]'), o = c && BYID[c.getAttribute('data-offer')]; if (o && isLive(o)) { e.preventDefault(); track('magazine_product_preview', { offer_id: o.id, item_id: gaItem(o).item_id }); openSheet(o, c); } });
     }
     drawer.classList.add('ntm-open'); document.body.style.overflow = 'hidden'; app.setAttribute('aria-hidden', 'true'); app.inert = true;
     setTimeout(function () { $('[data-a="dclose"]', drawer).focus({ preventScroll: true }); }, 60);
@@ -790,7 +806,7 @@
   function toast(t) { var x = $('.ntm-toast'); if (x) x.remove(); x = el('div', 'ntm-toast', esc(t)); document.body.appendChild(x); announce(t); setTimeout(function () { x.remove(); }, 2600); }
   function share(o) {
     var base = location.origin + location.pathname, url = base + '?utm_source=share&utm_medium=magazine_share&utm_campaign=magazine_' + ED.id + (o ? '#' + o.id : '');
-    var text = o ? o.title + ' بـ ' + sar(o.price) + ' ر.س بدل ' + sar(o.old) + ' — مجلة ناتشو' : 'مجلة ناتشو — ' + ED.name;
+    var text = o ? o.title + ' بـ ' + sar(o.price) + ' ر.س' + (o.old ? ' بدل ' + sar(o.old) + ' ر.س' : '') + ' — مجلة ناتشو' : 'مجلة ناتشو — ' + ED.name;
     track('share', { method: navigator.share ? 'native' : 'copy', content_type: o ? 'offer' : 'magazine', item_id: o ? o.id : ED.id });
     if (navigator.share) { navigator.share({ title: 'مجلة ناتشو', text: text, url: url }).catch(function () {}); return; }
     (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(function () { toast('تم نسخ الرابط'); }).catch(function () { window.prompt('انسخ الرابط', url); });

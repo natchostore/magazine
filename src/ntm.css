@@ -1006,3 +1006,16 @@ html.ntm-bookmode .ntm-stage { display: flex; align-items: center; justify-conte
 .ntm-pg.ntm-dnote .ntm-fo { margin-top: auto; }
 .ntm-desk.ntm-desk-c { transition: transform .55s cubic-bezier(.3, .7, .3, 1); }
 @media (prefers-reduced-motion: reduce) { .ntm-desk.ntm-desk-c { transition: none; } }
+
+/* v29 dock: the all-offers drawer and share are reachable again, without bringing back the app header */
+.ntm-dock { position: fixed; z-index: 40; left: 50%; transform: translateX(-50%); bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: rgba(1, 63, 28, .92); box-shadow: 0 6px 20px rgba(0, 0, 0, .22); }
+.ntm-dock-b { white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px; border: 0; border-radius: 999px;
+  font: 800 14px/1 Tajawal, Tahoma, sans-serif; color: #fff; background: transparent; cursor: pointer; }
+.ntm-dock-b svg { width: 18px; height: 18px; }
+.ntm-dock-all { background: var(--ntm-y); color: var(--ntm-g900); }
+.ntm-dock-all .ntm-count { background: var(--ntm-g900); color: #fff; }
+.ntm-dock-i { width: 40px; padding: 0; justify-content: center; }
+.ntm-dock-b:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+#ntm-stage { box-sizing: border-box; padding-bottom: var(--ntm-dock-h, 0px); }
+@media (hover: hover) { .ntm-dock-i:hover { background: rgba(255, 255, 255, .14); } }
