@@ -5,19 +5,20 @@
  "valid_to": "2027-02-03",
  "note": "جميع الأسعار شاملة الضريبة",
  "ratio": 1.3687374749498997,
+ "generated_at": "2026-12-11T21:09:10+00:00",
  "pages": [
-  "assets/pages/p1.webp?v=0f30049e",
-  "assets/pages/p2.webp?v=b87c81aa",
-  "assets/pages/p3.webp?v=e76130eb",
-  "assets/pages/p4.webp?v=8cd87926",
-  "assets/pages/p5.webp?v=0af8a9d8",
-  "assets/pages/p6.webp?v=88d6c476",
-  "assets/pages/p7.webp?v=5cc51bb8",
-  "assets/pages/p8.webp?v=63d789e4",
-  "assets/pages/p9.webp?v=ba08d4df",
-  "assets/pages/p10.webp?v=5f779d60",
-  "assets/pages/p11.webp?v=628770df",
-  "assets/pages/p12.webp?v=91d4cebf"
+  "assets/pages/p1.webp?v=3f657a8e",
+  "assets/pages/p2.webp?v=e2c711ef",
+  "assets/pages/p3.webp?v=c78822f1",
+  "assets/pages/p4.webp?v=69944715",
+  "assets/pages/p5.webp?v=d75bd686",
+  "assets/pages/p6.webp?v=19bd8169",
+  "assets/pages/p7.webp?v=19d6c60e",
+  "assets/pages/p8.webp?v=452c459f",
+  "assets/pages/p9.webp?v=f6e58b57",
+  "assets/pages/p10.webp?v=3f7b2490",
+  "assets/pages/p11.webp?v=2ed3dba0",
+  "assets/pages/p12.webp?v=592c331f"
  ],
  "sections": {
   "2": "كولاجين BB LAB",
@@ -203,7 +204,7 @@
    "id": "p1-g1",
    "page": 1,
    "box": [
-    85.37,
+    85.07,
     88.65,
     94.59,
     93.92
@@ -216,9 +217,9 @@
    "id": "p1-g2",
    "page": 1,
    "box": [
-    74.8,
+    74.57,
     88.65,
-    83.61,
+    83.67,
     93.92
    ],
    "kind": "goto",
@@ -229,9 +230,9 @@
    "id": "p1-g3",
    "page": 1,
    "box": [
-    63.55,
+    63.37,
     88.65,
-    73.05,
+    73.17,
     93.92
    ],
    "kind": "goto",
@@ -242,9 +243,9 @@
    "id": "p1-g4",
    "page": 1,
    "box": [
-    46.47,
+    46.15,
     88.65,
-    61.8,
+    61.98,
     93.92
    ],
    "kind": "goto",
@@ -255,9 +256,9 @@
    "id": "p1-g5",
    "page": 1,
    "box": [
-    36.26,
+    36.03,
     88.65,
-    44.72,
+    44.76,
     93.92
    ],
    "kind": "goto",
@@ -268,9 +269,9 @@
    "id": "p1-g6",
    "page": 1,
    "box": [
-    24.53,
+    24.32,
     88.65,
-    34.51,
+    34.63,
     93.92
    ],
    "kind": "goto",
@@ -281,9 +282,9 @@
    "id": "p1-g7",
    "page": 1,
    "box": [
-    13.71,
+    13.57,
     88.65,
-    22.78,
+    22.92,
     93.92
    ],
    "kind": "goto",
@@ -296,7 +297,7 @@
    "box": [
     5.41,
     88.65,
-    11.96,
+    12.17,
     93.92
    ],
    "kind": "goto",
@@ -874,7 +875,7 @@
    "kw": "كيوفي كريم مرطّب 500 جم qv مرطب ترطيب moisturizer cream"
   },
   {
-   "id": "b-lrp",
+   "id": "b-acm",
    "page": 4,
    "box": [
     4.81,
@@ -883,13 +884,13 @@
     66.51
    ],
    "kind": "product",
-   "title": "لاروش بوزيه ريتينول B3 30 مل",
-   "price": 85.0,
-   "old": 148.0,
-   "img": "assets/products/b-lrp.webp?v=7842fd77",
+   "title": "لوشن ACM للجسم 500 مل",
+   "price": 55.0,
+   "old": 92.0,
+   "img": "assets/products/b-acm.webp?v=dec08bba",
    "cat": "العناية بالبشرة",
-   "url": "https://natchostore.com/products/La-Roche-Posay-Pure-Retinol-Serum-B3-30ml",
-   "pid": "60509e22-260f-42c1-98e8-ce393f8050a0",
+   "url": "https://natchostore.com/products/ACM-Skin-Lightening-Body-Lotion-500ml",
+   "pid": "1ca12d92-d336-4185-9bd9-b5ffe3291a2e",
    "price_box": [
     7.21,
     49.58,
@@ -902,46 +903,15 @@
     15.23
    ],
    "price_bg": "#017230",
-   "kw": "لاروش بوزيه ريتينول b3 30 مل بوزاي la roche posay ريتينال retinol retinal"
-  },
-  {
-   "id": "b-acm",
-   "page": 4,
-   "box": [
-    50.5,
-    68.86,
-    95.19,
-    92.82
-   ],
-   "kind": "product",
-   "title": "لوشن ACM للجسم 500 مل",
-   "price": 55.0,
-   "old": 92.0,
-   "img": "assets/products/b-acm.webp?v=dec08bba",
-   "cat": "العناية بالبشرة",
-   "url": "https://natchostore.com/products/ACM-Skin-Lightening-Body-Lotion-500ml",
-   "pid": "1ca12d92-d336-4185-9bd9-b5ffe3291a2e",
-   "price_box": [
-    77.56,
-    75.89,
-    92.79,
-    87.02
-   ],
-   "price_circle": [
-    85.17,
-    81.456,
-    15.23
-   ],
-   "price_bg": "#017230",
    "kw": "لوشن acm للجسم 500 مل"
   },
   {
    "id": "o2-06",
    "page": 4,
    "box": [
-    4.81,
+    27.66,
     68.86,
-    49.5,
+    72.34,
     92.82
    ],
    "kind": "product",
@@ -953,13 +923,13 @@
    "url": "https://natchostore.com/products/the-ordinary-glycolic-acid-7-toner-240ml",
    "pid": "75b20364-8fc1-4b49-b5fb-f2fceb557d44",
    "price_box": [
-    7.21,
+    54.71,
     75.89,
-    22.44,
+    69.94,
     87.02
    ],
    "price_circle": [
-    14.83,
+    62.325,
     81.456,
     15.23
    ],
@@ -1690,8 +1660,8 @@
    ],
    "kind": "product",
    "title": "ماتشا AOI يابانية بريميوم 100 جم",
-   "price": 149.0,
-   "old": null,
+   "price": 99.0,
+   "old": 149.0,
    "img": "assets/products/b-matcha100.webp?v=9d73d894",
    "cat": "الصحة والرياضة",
    "url": "https://natchostore.com/products/AOI-Japanese-Premium-Matcha-100g-Nacho",

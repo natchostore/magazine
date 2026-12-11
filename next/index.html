@@ -14,7 +14,7 @@
 <meta property="og:title" content="مجلة عروض ناتشو">
 <meta property="og:description" content="تصفّح المجلة واضغط على أي منتج لتتسوّقه">
 <!-- 1200x630 share card, rebuilt by tools/make_share_image.py (which also refreshes ?v=) -->
-<meta property="og:image" content="https://natchostore.github.io/magazine/next/assets/share.jpg?v=ee869fe0">
+<meta property="og:image" content="https://natchostore.github.io/magazine/next/assets/share.jpg?v=9e4634fe">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="مجلة عروض ناتشو: سنة جديدة، روتين جديد">
@@ -23,8 +23,8 @@
 <link rel="icon" type="image/png" href="assets/apple-touch-icon.png">
 <meta name="theme-color" content="#01521F">
 <!-- cover:start (written by tools/build_edition.py) -->
-<link rel="preload" as="image" fetchpriority="high" href="assets/pages/p1-900.webp?v=0f30049e" imagesrcset="assets/pages/p1-900.webp?v=0f30049e 900w, assets/pages/p1-1200.webp?v=0f30049e 1200w, assets/pages/p1.webp?v=0f30049e 1996w" imagesizes="(max-width: 600px) calc(100vw - 32px), 600px" media="(max-width:899px)">
-<link rel="preload" as="image" fetchpriority="high" href="assets/pages/p1-900.webp?v=0f30049e" imagesrcset="assets/pages/p1-900.webp?v=0f30049e 900w, assets/pages/p1-1200.webp?v=0f30049e 1200w, assets/pages/p1.webp?v=0f30049e 1996w" imagesizes="504px" media="(min-width:900px)">
+<link rel="preload" as="image" fetchpriority="high" href="assets/pages/p1-900.webp?v=3f657a8e" imagesrcset="assets/pages/p1-900.webp?v=3f657a8e 900w, assets/pages/p1-1200.webp?v=3f657a8e 1200w, assets/pages/p1.webp?v=3f657a8e 1996w" imagesizes="(max-width: 600px) calc(100vw - 32px), 600px" media="(max-width:899px)">
+<link rel="preload" as="image" fetchpriority="high" href="assets/pages/p1-900.webp?v=3f657a8e" imagesrcset="assets/pages/p1-900.webp?v=3f657a8e 900w, assets/pages/p1-1200.webp?v=3f657a8e 1200w, assets/pages/p1.webp?v=3f657a8e 1996w" imagesizes="504px" media="(min-width:900px)">
 <!-- cover:end -->
 <!-- r2: no early preload of the page-flip script: on slow links it competed with the cover (LCP); the viewer loads it when it mounts -->
 <!-- Tajawal self-hosted (SIL OFL 1.1, assets/fonts/OFL-tajawal.txt) -->
@@ -44,10 +44,12 @@
   *{box-sizing:border-box}
   body{margin:0;background:#fff;font-family:Tajawal,Tahoma,Arial,sans-serif;color:#13231A}
   .top{min-height:44px;position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid #E1E7DE;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px}
+  /* r7: clear of the notch / rounded corners in landscape (viewport-fit=cover) */
+  .top{padding-left:max(16px,env(safe-area-inset-left))!important;padding-right:max(16px,env(safe-area-inset-right))!important}main{padding-left:max(16px,env(safe-area-inset-left))!important;padding-right:max(16px,env(safe-area-inset-right))!important}
   .top h1{margin:0;display:flex;align-items:center;gap:9px;color:#01521F;font-size:19px;font-weight:800;line-height:24px;white-space:nowrap}.top h1 img{width:34px;height:34px;border-radius:50%}
   .top a{display:inline-flex;align-items:center;height:44px;padding:0 16px;border-radius:999px;background:#017230;color:#fff;text-decoration:none;font-size:14px;font-weight:700;white-space:nowrap}
   main{max-width:1440px;margin:0 auto;padding:14px 16px 40px;display:flow-root}   /* flow-root: child margins cannot collapse through main, so main never moves when the viewer mounts */
-  @media (min-width:900px){.top{padding:6px 16px}.top a{height:40px}main{padding:6px 12px 40px}}
+  @media (min-width:900px){.top{padding:6px 16px}.top a{height:44px}main{padding:6px 12px 40px}}
   .boot{text-align:center;color:#566459;padding:8px 0 60px}.boot-cover{display:block;width:min(504px,100%);height:auto;margin:0 auto 12px;border-radius:6px;box-shadow:0 6px 24px rgba(0,0,0,.12)}.boot p{margin:0}
   .fail{text-align:center;color:#13231A;padding:60px 16px;line-height:1.9}.fail p{margin:0 0 16px;font-size:17px;font-weight:700}
   .fail button,.fail a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;margin:4px;border-radius:999px;border:1.5px solid #017230;font:inherit;font-weight:700;font-size:15px;text-decoration:none;cursor:pointer}
@@ -61,7 +63,7 @@
 <body>
   <header class="top"><h1><img src="assets/logo.png" alt="" width="34" height="34">مجلة ناتشو</h1><a href="https://natchostore.com/?utm_source=magazine&amp;utm_medium=standalone&amp;utm_campaign=magazine">تسوّق من المتجر</a></header>
   <noscript><style>.boot{display:none}[data-ntm-magazine]{min-height:0!important}</style><p style="text-align:center;padding:40px 16px;line-height:2">المجلة تحتاج إلى تشغيل JavaScript في المتصفح.<br><a style="display:inline-block;padding:10px 6px;color:#017230;font-weight:700" href="https://natchostore.com/?utm_source=magazine&amp;utm_medium=standalone&amp;utm_campaign=magazine">تسوّق من متجر ناتشو</a></p></noscript>
-  <main><div data-ntm-magazine><!-- boot:start --><div class="boot"><img class="boot-cover" src="assets/pages/p1-900.webp?v=0f30049e" srcset="assets/pages/p1-900.webp?v=0f30049e 900w, assets/pages/p1-1200.webp?v=0f30049e 1200w, assets/pages/p1.webp?v=0f30049e 1996w" sizes="(max-width: 600px) calc(100vw - 32px), 504px" width="900" height="1232" fetchpriority="high" alt="غلاف مجلة ناتشو: سنة جديدة، روتين جديد"><p>جاري تحميل المجلة…</p></div><!-- boot:end --></div></main>
+  <main><div data-ntm-magazine><!-- boot:start --><div class="boot"><img class="boot-cover" src="assets/pages/p1-900.webp?v=3f657a8e" srcset="assets/pages/p1-900.webp?v=3f657a8e 900w, assets/pages/p1-1200.webp?v=3f657a8e 1200w, assets/pages/p1.webp?v=3f657a8e 1996w" sizes="(max-width: 600px) calc(100vw - 32px), 504px" width="900" height="1232" fetchpriority="high" alt="غلاف مجلة ناتشو: سنة جديدة، روتين جديد"><p>جاري تحميل المجلة…</p></div><!-- boot:end --></div></main>
   <footer>ناتشو · <a style="display:inline-block;padding:12px 6px" href="https://natchostore.com/?utm_source=magazine&amp;utm_medium=standalone&amp;utm_campaign=magazine" dir="ltr">natchostore.com</a></footer>
   <script>
     window.NTM_DATA_URL = 'data/current.json';
@@ -80,7 +82,7 @@
       function go() {
         if (started) return; started = true;
         window.__ntmPre = fetch('data/current.json', { cache: 'no-cache' }).catch(function () { return null; });
-        var s = document.createElement('script'); s.src = 'dist/magazine.js?v=5494b616'; s.onerror = function () { window.ntmFail(); }; document.body.appendChild(s);
+        var s = document.createElement('script'); s.src = 'dist/magazine.js?v=3cc8f40a'; s.onerror = function () { window.ntmFail(); }; document.body.appendChild(s);
       }
       if (im && !im.complete) { im.addEventListener('load', go); im.addEventListener('error', go); setTimeout(go, 1800); } else go();
     })();
